@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stickpedia Editor · Download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#251f33; --cream:#fff8e7; --grass:#7cc95a; --gold:#ffd23f; --sky:#7fd0ff;
+    --font:'Fredoka','Comic Sans MS','Chalkboard SE','Trebuchet MS',system-ui,sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-family: var(--font); color: var(--ink); background: linear-gradient(#9ddcff 0%, #c9ecff 55%, var(--grass) 55%, #6ab84b 100%);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); }
+  .card { width: min(480px, 100%); background: var(--cream); border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 8px 0 var(--ink); padding: 24px 24px 22px; text-align: center; }
+  canvas { display: block; margin: 0 auto 4px; width: 280px; max-width: 100%; height: auto; }
+  h1 { font-size: 2.1rem; line-height: 1.05; margin: 0 0 6px; font-weight: 700; text-wrap: balance; }
+  .ver { display: inline-block; margin: 0 0 8px; padding: 3px 12px; border: 3px solid var(--ink); border-radius: 999px; background: var(--gold); font-weight: 700; font-size: .9rem; }
+  .sub { margin: 0 0 20px; font-weight: 500; font-size: 1rem; opacity: .8; text-wrap: pretty; }
+  .btns { display: grid; gap: 14px; }
+  .dl { display: block; text-decoration: none; font: 700 1.25rem var(--font); color: var(--ink); background: var(--gold); border: 4px solid var(--ink); border-radius: 16px;
+    padding: 14px 20px; box-shadow: 0 6px 0 var(--ink); cursor: pointer; transition: transform .08s, box-shadow .08s, background .1s; }
+  .dl small { display: block; font-size: .8rem; font-weight: 600; opacity: .7; margin-top: 2px; }
+  .dl:hover { background: #ffdc5c; }
+  .dl:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--ink); }
+  .dl:focus-visible { outline: 4px solid #3d7be0; outline-offset: 3px; }
+  .dl.first { background: var(--sky); font-size: 1.4rem; padding: 18px 20px; }
+  .dl.first:hover { background: #9ddcff; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 700; background: var(--ink); color: #fff; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 3px; }
+  .dl.missing { opacity: .55; }
+  .status { min-height: 1.4em; margin-top: 12px; font-weight: 600; font-size: .95rem; color: #2f7d32; }
+  .status.bad { color: #c62828; }
+  .how { margin: 14px 0 0; padding: 12px 14px; background: #fff; border: 3px solid var(--ink); border-radius: 14px; text-align: left; font-size: .92rem; font-weight: 500; line-height: 1.45; }
+  .how b { font-weight: 700; }
+  .how ol { margin: 4px 0 0; padding-left: 20px; }
+  .how + .how { margin-top: 10px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <canvas id="art" width="560" height="230" aria-hidden="true"></canvas>
+    <h1>Stickpedia Editor</h1>
+    <p class="ver">Make your own Stickpedia games</p>
+    <p class="sub">Build maps, people, items, skills and bosses — then export your game as an .html file or a Windows app.</p>
+    <div class="btns">
+      <a class="dl first" id="dlExe" href="Stickpedia%20Editor.exe" download="Stickpedia Editor.exe">🪟 Download for Windows (.exe)<span class="tag">BEST</span><small>Stickpedia Editor.exe · 12.2 MB · opens in its own window</small></a>
+      <a class="dl" id="dlHtml" href="stickpedia-editor.html" download="stickpedia-editor.html">🌐 Download as .html<small>stickpedia-editor.html · 11.1 MB · opens in your browser (any computer)</small></a>
+    </div>
+    <div class="status" id="status" role="status"></div>
+    <div class="how">
+      <b>Using the .exe (Windows)</b>
+      <ol>
+        <li>Open your <b>Downloads</b> folder and double-click <b>Stickpedia Editor.exe</b>.</li>
+        <li>If your browser asks, choose <b>Keep</b>. If Windows says "Windows protected your PC", press <b>More info</b>, then <b>Run anyway</b>.</li>
+      </ol>
+      It opens in its own window and works with no internet.
+    </div>
+    <div class="how">
+      <b>Using the .html</b>
+      <ol>
+        <li>Open your <b>Downloads</b> folder.</li>
+        <li>Double-click <b>stickpedia-editor.html</b> — it opens in your browser.</li>
+      </ol>
+      Your work saves in that browser, on that computer. Press <b>📤 Export</b> in the editor to keep a copy.
+    </div>
+  </main>
+<script>
+// =====================================================================
+//  THE TWO FILES. Upload them to your GitHub repository, in the SAME
+//  folder as this page, with exactly these names. (Or paste a full link,
+//  like a GitHub Release download link, between the quote marks.)
+// =====================================================================
+const EXE_FILE = 'Stickpedia Editor.exe';
+const HTML_FILE = 'stickpedia-editor.html';
+(function () {
+  'use strict';
+  const status = document.getElementById('status');
+  const say = (msg, bad) => { status.textContent = msg; status.classList.toggle('bad', !!bad); };
+  const link = (f) => /^https?:\/\//.test(f) ? f : f.split('/').map(encodeURIComponent).join('/');
+  const items = [
+    { el: document.getElementById('dlExe'), file: EXE_FILE },
+    { el: document.getElementById('dlHtml'), file: HTML_FILE },
+  ];
+  for (const it of items) {
+    it.el.href = link(it.file);
+    it.el.setAttribute('download', it.file.split('/').pop());
+    it.el.addEventListener('click', (e) => {
+      if (it.el.classList.contains('missing')) { e.preventDefault(); say('⚠️ "' + it.file + '" isn\'t uploaded next to this page yet.', true); return; }
+      say('✅ Downloading! Look in your Downloads folder for ' + it.file.split('/').pop() + '.');
+    });
+  }
+  // on a website (like GitHub Pages), check that both files are really there
+  if (/^https?:$/.test(location.protocol)) {
+    for (const it of items) {
+      if (/^https?:\/\//.test(it.file) && new URL(it.file).origin !== location.origin) continue;
+      fetch(it.el.href, { method: 'HEAD', cache: 'no-store' }).then(r => {
+        if (!r.ok) { it.el.classList.add('missing'); say('⚠️ "' + it.file + '" isn\'t uploaded next to this page yet.', true); }
+      }).catch(() => { });
+    }
+  }
+
+  // the picture: Stick building a little world on a drawing board
+  const c = document.getElementById('art'), g = c.getContext('2d');
+  const OL = '#251f33', SKIN = '#f9c99a';
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const L = (pts, w) => { g.lineWidth = w || 3.2; g.strokeStyle = OL; g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.stroke(); };
+  const box = (x, y, w, h, fill, lw) => { g.fillStyle = fill; g.fillRect(x, y, w, h); g.lineWidth = lw || 3; g.strokeStyle = OL; g.strokeRect(x, y, w, h); };
+  function stick(x, y, s, t) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    L([-6, 0, 0, -17, 6, 0]); L([0, -17, 0, -31]);
+    const a = Math.sin(t * 6) * .35;            // the drawing arm moves
+    L([-9, -16, 0, -29]); L([0, -29, 10, -27 - Math.sin(t * 6) * 4, 17, -32 - a * 10]);
+    // the pencil
+    g.save(); g.translate(17, -32 - a * 10); g.rotate(-.6 + a);
+    g.fillStyle = '#ffd23f'; g.strokeStyle = OL; g.lineWidth = 1.8; g.beginPath(); g.rect(-2, -14, 4, 12); g.fill(); g.stroke();
+    g.fillStyle = '#f4c79a'; g.beginPath(); g.moveTo(-2, -2); g.lineTo(2, -2); g.lineTo(0, 3); g.closePath(); g.fill(); g.stroke();
+    g.restore();
+    g.fillStyle = SKIN; g.lineWidth = 3.2; g.beginPath(); g.arc(0, -42, 11, 0, Math.PI * 2); g.fill(); g.stroke();
+    L([2, -47, 2, -42.5], 2.3); L([6.5, -47, 6.5, -42.5], 2.3);
+    g.lineWidth = 2.3; g.beginPath(); g.arc(4, -42.5, 5.6, .18 * Math.PI, .82 * Math.PI); g.stroke();
+    g.restore();
+  }
+  function board(x, y, t) {
+    g.save(); g.translate(x, y);
+    // easel legs
+    L([-70, 0, -50, -150]); L([70, 0, 50, -150]); L([0, 6, 0, -40]);
+    // the board, with a little map on it: grass, a road, a house, a tree and a boss
+    box(-92, -168, 184, 126, '#fffdf6', 4);
+    g.save(); g.beginPath(); g.rect(-86, -162, 172, 114); g.clip();
+    g.fillStyle = '#7cc95a'; g.fillRect(-86, -162, 172, 114);
+    g.strokeStyle = '#c9c3d6'; g.lineWidth = 14; g.beginPath(); g.moveTo(-90, -70); g.quadraticCurveTo(0, -95, 90, -120); g.stroke();
+    box(-70, -150, 36, 26, '#ffb8c9', 2.4); g.fillStyle = '#e8473c'; g.beginPath(); g.moveTo(-74, -150); g.lineTo(-52, -166); g.lineTo(-30, -150); g.closePath(); g.fill(); g.lineWidth = 2.4; g.stroke();
+    g.fillStyle = '#5b3a22'; g.fillRect(38, -78, 6, 14); g.fillStyle = '#4caf50'; g.beginPath(); g.arc(41, -86, 13, 0, Math.PI * 2); g.fill(); g.stroke();
+    // the boss (purple, bobbing) appears and disappears like it's being placed
+    const k = (Math.sin(t * 1.4) + 1) / 2;
+    g.globalAlpha = .4 + .6 * k; g.fillStyle = '#9b72f0'; g.beginPath(); g.ellipse(-8, -110 - k * 4, 14, 16, 0, 0, Math.PI * 2); g.fill(); g.lineWidth = 2.4; g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(-13, -113 - k * 4, 3.4, 0, 7); g.arc(-3, -113 - k * 4, 3.4, 0, 7); g.fill(); g.fillStyle = OL; g.beginPath(); g.arc(-13, -113 - k * 4, 1.5, 0, 7); g.arc(-3, -113 - k * 4, 1.5, 0, 7); g.fill();
+    g.globalAlpha = 1;
+    // a dashed "picked" box that moves around the map
+    g.setLineDash([6, 5]); g.lineDashOffset = -t * 20; g.strokeStyle = '#ffd23f'; g.lineWidth = 3; g.strokeRect(-26, -132, 36, 40); g.setLineDash([]);
+    g.restore();
+    g.restore();
+  }
+  function frame(ms) {
+    const t = ms / 1000;
+    g.clearRect(0, 0, c.width, c.height);
+    g.fillStyle = 'rgba(37,31,51,.12)';
+    [[150, 218], [330, 220]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x, y, 36, 8, 0, 0, Math.PI * 2); g.fill(); });
+    board(330, 214, t);
+    stick(150, 218 - Math.abs(Math.sin(t * 2)) * 3, 3, t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
